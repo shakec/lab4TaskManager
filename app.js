@@ -55,6 +55,7 @@ function displayList () {
         deleteBtn.addEventListener('click', () => {
             // remove single item from the list
             tasks.splice(index, 1)
+            displayList()
         })
 
         li.appendChild(deleteBtn) // add delete to every item
