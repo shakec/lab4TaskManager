@@ -81,7 +81,26 @@ function displayList () {
         
         li.appendChild(deleteBtn) // add delete to every item
         taskList.appendChild(li) // add item to the list
-        
+
+        // auto-check task deadline, if "Overdue" display
+        // create date variable to convert input value into ISO standard timestamp
+        const today = new Date().toISOString().split('T')[0]
+        // condition to check if deadline against the today's date
+        if (item.deadline === today) {
+            // create badge
+            const dueBadge = document.createElement('span')
+            // give it a string
+            dueBadge.textContent = 'Due Today'
+            // make it stylable with CSS
+            dueBadge.className = 'due-badge'
+            // append the badge to the task item
+            li.appendChild(dueBadge)
+        } else if (item.deadline < today) {
+            const overdueBadge = document.createElement('span')
+            overdueBadge.textContent = 'Overdue'
+            overdueBadge.className = 'overdue-badge'
+            li.appendChild(overdueBadge)
+        }
     })
 }
 
