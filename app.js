@@ -35,14 +35,27 @@ taskForm.addEventListener('submit', (event) => {
     
 })
 
-// Display List
-function displayList () {
+// Display List Function
+function displayList() {
+    // Filter Section ///////////////////////
+    // update category dropdown options first
+    updateCategoryFilter()
+
     const taskList = document.getElementById('task-list')
+    taskList.innerHTML = ''
 
-    taskList.innerHTML = ""
+    const selectedStatus = statusFilter.value
+    const selectedCategory = categoryFilter.value
 
-    // callback method for each element in the array
-    tasks.forEach((item, index) => {
+    // filter tasks based on both dropdowns
+    const filteredTasks = tasks.filter(item => {
+        const matchesStatus = (selectedStatus === 'All' || item.status === selectedStatus)
+        const matchesCategory = (selectedCategory === 'All' || item.category === selectedCategory)
+        return matchesStatus && matchesCategory
+    })
+
+    // callback method for each element in the array ...updated to now loop over filteredTasks instead of just tasks
+    filteredTasks.forEach((item, index) => {
         // have the DOM create the 'li' element
         const li = document.createElement('li')
         li.textContent = JSON.stringify(item) // get and set text inside the element
@@ -83,10 +96,15 @@ function displayList () {
         taskList.appendChild(li) // add item to the list
 
         // auto-check task deadline, if "Overdue" display
-        // create date variable to convert input value into ISO standard timestamp
-        const today = new Date().toISOString().split('T')[0]
-        // condition to check if deadline against the today's date
-        if (item.deadline === today) {
+        // get today's date at midnight
+        const today = new Date()
+        today.setHours(0, 0, 0, 0)
+        // convert deadline to date object at midnight
+        // new Date() auto parses date formats like MM-DD-YYYY or YYYY-MM-DD
+        const deadlineDate = new Date(item.deadline)
+        deadlineDate.setHours(0, 0, 0, 0)
+        // condition to check deadline object against the today's date
+        if (deadlineDate.getTime() === today.getTime()) {
             // create badge
             const dueBadge = document.createElement('span')
             // give it a string
@@ -95,7 +113,7 @@ function displayList () {
             dueBadge.className = 'due-badge'
             // append the badge to the task item
             li.appendChild(dueBadge)
-        } else if (item.deadline < today) {
+        } else if (deadlineDate < today) {
             const overdueBadge = document.createElement('span')
             overdueBadge.textContent = 'Overdue'
             overdueBadge.className = 'overdue-badge'
@@ -103,4 +121,33 @@ function displayList () {
         }
     })
 }
+
+// Filter Tasks: Show Completed, Category, or All
+// create a dropdown with options
+const statusFilter = document.getElementById('filter-status')
+const categoryFilter = document.getElementById('filter-category')
+
+// re-render the list whenever eith filter changes
+statusFilter.addEventListener('change', displayList)
+categoryFilter.addEventListener('change', displayList)
+
+// function to update dropdown options dynamically
+function updateCategoryFilter() {
+    // track current filter selection w/o resetting
+    const currentSelection = categoryFilter.value
+    // reset dropdown to just "all"
+    categoryFilter.innerHTML = '<option value="All">All</option>'
+    // Extract unique categories using set
+    const uniqueCategories = [...new Set(tasks.map(task => task.category).filter(Boolean))] 
+
+    uniqueCategories.forEach(cat => {
+        const option = document.createElement('option')
+        option.value = cat
+        categoryFilter.appendChild(option)
+    })
+
+    // restore previous selection
+    categoryFilter.value = currentSelection
+}
+
 

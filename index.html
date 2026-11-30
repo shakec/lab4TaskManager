@@ -1,54 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang='en'>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <script src="app.js" defer></script>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <link rel='stylesheet' href='style.css'>
+    <script src='app.js' defer></script>
     <title>Task Manager</title>
 </head>
 <body>
-    <main id="card">
-        <section id="header-section">
+    <main id='card'>
+        <section id='header-section'>
             <h1>Task Manager</h1>
         </section>
+        <!-- Filter by Category or Status -->
+        <section id='filter-bar'>
+            <select name='filter-category' id='filter-category'>
+                Filter by Category
+                <option value=''></option>
+            </select>
+            <select name='filter-status' id='filter-status'>
+                Filter by Status
+                <option value='All'>All</option>
+                <option value='Not Started'>Not Started</option>
+                <option value='In Progress'>In Progress</option>
+                <option value='Completed'>Completed</option>
+            </select>
+        </section>
 
-        <section id="form-section">
+        <!-- Form -->
+        <section id='form-section'>
             <h2>Add a New Task</h2>
         
-            <form action="" id="task-form">
+            <form action='' id='task-form'>
 
-                <label for="task-name">Task Name</label>
-                <input type="text" id="task-name" name="task-name" placeholder="Enter the task name">
+                <label for='task-name'>Task Name</label>
+                <input type='text' id='task-name' name='task-name' placeholder='Enter the task name'>
                 
-                <label for="task-category">Category</label>
-                <input type="text" id="task-category" name="task-category" placeholder="Enter the category">
+                <label for='task-category'>Category</label>
+                <input type='text' id='task-category' name='task-category' placeholder='Enter the category'>
 
-                <label for="task-deadline">Deadline</label>
-                <input type="text" id="task-deadline" name="task-deadline" placeholder="Enter the deadline">
+                <label for='task-deadline'>Deadline</label>
+                <input type='text' id='task-deadline' name='task-deadline' placeholder='Enter the deadline'>
 
                 <!-- Update to a dropdown -->
-                <label for="task-status">Status</label>
-                <select name="task-status" id="task-status">
-                    <option value="Not Started">
+                <label for='task-status'>Status</label>
+                <select name='task-status' id='task-status'>
+                    <option value='Not Started'>
                         Not Started
                     </option>
-                    <option value="In Progress">
+                    <option value='In Progress'>
                         In Progress
                     </option>
-                    <option value="Completed">
+                    <option value='Completed'>
                         Completed
                     </option>
                 </select>
 
-                <button type="submit">Add Task</button>
+                <button type='submit'>Add Task</button>
 
             </form>
         </section>
 
         <section>
             <h2>My Tasks</h2>
-            <ul id="task-list"></ul>
+            <ul id='task-list'></ul>
         </section>
 
     </main>
