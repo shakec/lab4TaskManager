@@ -1,8 +1,19 @@
 // Target task-form by ID, connect to HTML — stores reference to form element
 const taskForm = document.getElementById('task-form')
 
-// Create the array
-const tasks = []
+// Create the array ...updated to check/parse local storage first
+const tasks = JSON.parse(localStorage.getItem('tasks')) || []
+
+// Filter Tasks: Show Completed, Category, or All
+// create a dropdown with options
+const statusFilter = document.getElementById('filter-status')
+const categoryFilter = document.getElementById('filter-category')
+
+// re-render the list whenever eith filter changes
+statusFilter.addEventListener('change', displayList)
+categoryFilter.addEventListener('change', displayList)
+
+displayList()
 
 // Event listener on 'Add Task' btn
 taskForm.addEventListener('submit', (event) => {
@@ -120,16 +131,8 @@ function displayList() {
             li.appendChild(overdueBadge)
         }
     })
+    localStorage.setItem('tasks', JSON.stringify(tasks))
 }
-
-// Filter Tasks: Show Completed, Category, or All
-// create a dropdown with options
-const statusFilter = document.getElementById('filter-status')
-const categoryFilter = document.getElementById('filter-category')
-
-// re-render the list whenever eith filter changes
-statusFilter.addEventListener('change', displayList)
-categoryFilter.addEventListener('change', displayList)
 
 // function to update dropdown options dynamically
 function updateCategoryFilter() {
@@ -143,11 +146,14 @@ function updateCategoryFilter() {
     uniqueCategories.forEach(cat => {
         const option = document.createElement('option')
         option.value = cat
+        option.textContent = cat
         categoryFilter.appendChild(option)
     })
 
     // restore previous selection
     categoryFilter.value = currentSelection
 }
+
+// Local Storage //////////////////
 
 
