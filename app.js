@@ -69,10 +69,12 @@ function displayList() {
     filteredTasks.forEach((item, index) => {
         // have the DOM create the 'li' element
         const li = document.createElement('li')
+        li.className = 'list-group-item d-flex justify-content-between align-items-center'
         li.textContent = JSON.stringify(item) // get and set text inside the element
 
         // create statusDropdown element
         const statusDropdown = document.createElement('select')
+        statusDropdown.className = 'form-select form-select-md'
         // define status options in an array
         const statuses = ['Not Started', 'In Progress', 'Completed']
         // use forEach method to append status options to each task
@@ -92,20 +94,6 @@ function displayList() {
         // append to the list item
         li.appendChild(statusDropdown)
 
-        // create delete button + logic
-        const deleteBtn = document.createElement('button')
-        deleteBtn.textContent = 'Delete Task'
-        
-        // add click event to the delete button
-        deleteBtn.addEventListener('click', () => {
-            // remove single item from the list
-            tasks.splice(index, 1)
-            displayList()
-        })
-        
-        li.appendChild(deleteBtn) // add delete to every item
-        taskList.appendChild(li) // add item to the list
-
         // auto-check task deadline, if "Overdue" display
         // get today's date at midnight
         const today = new Date()
@@ -120,16 +108,42 @@ function displayList() {
             const dueBadge = document.createElement('span')
             // give it a string
             dueBadge.textContent = 'Due Today'
-            // make it stylable with CSS
-            dueBadge.className = 'due-badge'
+
+            // for Bootstrap //////////////////////////
+            dueBadge.className = 'badge bg-warning text-dark'
+            //////////////////////////////////////////
+
             // append the badge to the task item
             li.appendChild(dueBadge)
         } else if (deadlineDate < today) {
             const overdueBadge = document.createElement('span')
             overdueBadge.textContent = 'Overdue'
-            overdueBadge.className = 'overdue-badge'
+
+            // for Bootstrap //////////////////////////
+            overdueBadge.className = 'badge bg-danger'
+            ///////////////////////////////////////////
+
             li.appendChild(overdueBadge)
         }
+
+        // create delete button + logic
+        const deleteBtn = document.createElement('button')
+        deleteBtn.textContent = 'Delete Task'
+
+        // for Bootstrap /////////////////////////////
+        deleteBtn.className = 'btn btn-danger btn-sm'
+        /////////////////////////////////////////////
+
+        // add click event to the delete button
+        deleteBtn.addEventListener('click', () => {
+            // remove single item from the list
+            tasks.splice(index, 1)
+            displayList()
+        })
+        
+        li.appendChild(deleteBtn) // add delete to every item
+        taskList.appendChild(li) // add item to the list
+
     })
     localStorage.setItem('tasks', JSON.stringify(tasks))
 }
