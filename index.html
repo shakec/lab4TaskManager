@@ -9,51 +9,57 @@
     <title>Task Manager</title>
 </head>
 <body>
-    <main id="card" class="container-fluid row">
+    <main id="card" class="container-fluid">
         <section id="header-section" class="">
             <h1>Task Manager</h1>
         </section>
         <!-- Filter by Category or Status -->
-        <section id="filter-bar">
+        <section id="filter-bar" class="d-flex gap-3 mt-4">
             <!-- Category -->
-            <select name="filter-category" id="filter-category">
-                Filter by Category
-                <option value="All">All</option>
-            </select>
+            <!-- wrapping in a div for grid -->
+            <div class="flex-grow-1">
+                <select name="filter-category" id="filter-category" class="form-select">
+                    Filter by Category
+                    <option value="All">All</option>
+                </select>
+            </div>
 
             <!-- Status -->
-            <select name="filter-status" id="filter-status">
-                Filter by Status
-                <option value="All">All</option>
-                <option value="Not Started">Not Started</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Completed">Completed</option>
-            </select>
+            <!-- wrapping in a div for grid -->
+            <div class="flex-grow-1">
+                <select name="filter-status" id="filter-status" class="form-select">
+                    Filter by Status
+                    <option value="All">All</option>
+                    <option value="Not Started">Not Started</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                </div>
         </section>
 
         <!-- Form -->
-        <section id="form-section">
-            <h2>Add a New Task</h2>
+        <section id="form-section" class="my-4 p-3">
+            <h2 class="pb-4">Add a New Task</h2>
         
             <form action="" id="task-form" class="container">
 
-                <div class="row input mb-3">
+                <div class="row mb-3">
                     <label for="task-name" class="form-label">Task Name</label>
-                    <input type="text" id="task-name" name="task-name" placeholder="Enter the task name">
+                    <input type="text" id="task-name" class="form-control" name="task-name" placeholder="Enter the task name">
                 </div>
                 
-                <div class="row">
-                    <label for="task-category">Category</label>
-                    <input type="text" id="task-category" name="task-category" placeholder="Enter the category">
+                <div class="row mb-3">
+                    <label for="task-category" class="form-label">Category</label>
+                    <input type="text" id="task-category" class="form-control" name="task-category" placeholder="Enter the category">
                 </div>
 
-                <div class="row">
-                    <label for="task-deadline">Deadline</label>
-                    <input type="text" id="task-deadline" name="task-deadline" placeholder="Enter the deadline">
+                <div class="row mb-3">
+                    <label for="task-deadline" class="form-label">Deadline</label>
+                    <input type="text" id="task-deadline" class="form-control" name="task-deadline" placeholder="Enter the deadline">
                 </div>
 
                 <!-- Update to a dropdown -->
-                <label for="task-status">Status</label>
+                <label for="task-status" class="form-label">Status</label>
                 <select name="task-status" id="task-status" class="form-select mb-3">
                     <option value="Not Started">
                         Not Started
@@ -66,7 +72,7 @@
                     </option>
                 </select>
 
-                <button type="submit">Add Task</button>
+                <button type="submit" class="btn btn-primary my-4">Add Task</button>
 
             </form>
         </section>
