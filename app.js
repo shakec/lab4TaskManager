@@ -69,15 +69,39 @@ function displayList() {
     filteredTasks.forEach((item, index) => {
         // have the DOM create the 'li' element
         const li = document.createElement('li')
-        li.className = 'list-group-item d-flex justify-content-between align-items-center'
-        li.textContent = JSON.stringify(item) // get and set text inside the element
+        li.className = 'list-group-item d-flex justify-content-between align-items-center p-3 mb-2'
+        // li.textContent = JSON.stringify(item) // get and set text inside the element
 
-        // create statusDropdown element
+        // Creating left container (task details stacked vertically)
+        const leftContainer = document.createElement('div') 
+        leftContainer.className = 'd-flex flex-column'
+
+        const taskName = document.createElement('strong')
+        taskName.textContent = item.name // task name
+
+        const categoryText = document.createElement('small')
+        categoryText.className = 'text-muted'
+        categoryText.textContent = item.category // category
+
+        const deadlineText = document.createElement('small')
+        deadlineText.className = 'text-muted'
+        deadlineText.textContent = item.deadline // date
+
+        leftContainer.appendChild(taskName)
+        leftContainer.appendChild(categoryText)
+        leftContainer.appendChild(deadlineText)
+
+        // Creating right container (controls aligned horizontally)
+        const rightContainer = document.createElement('div')
+        rightContainer.className = 'd-flex align-items-center gap-3'
+
+        // status dropdown
         const statusDropdown = document.createElement('select')
-        statusDropdown.className = 'form-select form-select-md'
-        // define status options in an array
+        statusDropdown.className = 'form-select form-select-sm'
+        statusDropdown.style.width = '130px'
+        // add options logic here <= erase after
         const statuses = ['Not Started', 'In Progress', 'Completed']
-        // use forEach method to append status options to each task
+            // use forEach method to append status options to each task
         statuses.forEach(statusText => {
             const option = document.createElement('option')
             option.value = statusText
@@ -88,11 +112,10 @@ function displayList() {
         statusDropdown.value = item.status
         // add event listener to update status when changed
         statusDropdown.addEventListener('change', (event) => {
-            item.status = event.target.value // why event.target.value?
-            // displayList()
+            item.status = event.target.value 
         })
-        // append to the list item
-        li.appendChild(statusDropdown)
+
+        rightContainer.appendChild(statusDropdown)
 
         // auto-check task deadline, if "Overdue" display
         // get today's date at midnight
@@ -102,49 +125,38 @@ function displayList() {
         // new Date() auto parses date formats like MM-DD-YYYY or YYYY-MM-DD
         const deadlineDate = new Date(item.deadline)
         deadlineDate.setHours(0, 0, 0, 0)
-        // condition to check deadline object against the today's date
+
+        // condition for badge if applicable
         if (deadlineDate.getTime() === today.getTime()) {
-            // create badge
             const dueBadge = document.createElement('span')
-            // give it a string
             dueBadge.textContent = 'Due Today'
-
-            // for Bootstrap //////////////////////////
-            dueBadge.className = 'badge bg-warning text-dark'
-            //////////////////////////////////////////
-
-            // append the badge to the task item
-            li.appendChild(dueBadge)
+            dueBadge.className = 'badge bg-warning text-dark border'
+            rightContainer.appendChild(dueBadge)
         } else if (deadlineDate < today) {
             const overdueBadge = document.createElement('span')
             overdueBadge.textContent = 'Overdue'
-
-            // for Bootstrap //////////////////////////
             overdueBadge.className = 'badge bg-danger'
-            ///////////////////////////////////////////
-
-            li.appendChild(overdueBadge)
+            rightContainer.appendChild(overdueBadge)
         }
 
-        // create delete button + logic
+        // Delete Button
         const deleteBtn = document.createElement('button')
         deleteBtn.textContent = 'Delete Task'
-
-        // for Bootstrap /////////////////////////////
-        deleteBtn.className = 'btn btn-danger btn-sm'
-        /////////////////////////////////////////////
-
-        // add click event to the delete button
+        deleteBtn.className = 'btn btn-outline-danger btn-sm'
+        // delete btn listener
         deleteBtn.addEventListener('click', () => {
             // remove single item from the list
             tasks.splice(index, 1)
             displayList()
         })
-        
-        li.appendChild(deleteBtn) // add delete to every item
-        taskList.appendChild(li) // add item to the list
+        rightContainer.appendChild(deleteBtn)
 
+        // Append both containers to the main list item
+        li.appendChild(leftContainer)
+        li.appendChild(rightContainer)
+        taskList.appendChild(li)
     })
+    // Local Storage //////////////////
     localStorage.setItem('tasks', JSON.stringify(tasks))
 }
 
@@ -168,6 +180,6 @@ function updateCategoryFilter() {
     categoryFilter.value = currentSelection
 }
 
-// Local Storage //////////////////
+
 
 
